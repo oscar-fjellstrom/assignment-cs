@@ -1,10 +1,9 @@
 ﻿using Infrastructure.Models;
 
-namespace Infrastructure.Interfaces
+namespace Infrastructure.Interfaces;
+
+public interface IFileService
 {
-    public interface IFileService
-    {
-        void SaveToFile(IEnumerable<Product> products);
-        IEnumerable<Product> ReadFromFile();
-    }
+    void SaveToFile(IEnumerable<Product> products);
+    IEnumerable<Product> ReadFromFile();
 }

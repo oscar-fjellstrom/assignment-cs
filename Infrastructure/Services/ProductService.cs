@@ -1,30 +1,29 @@
 ﻿using Infrastructure.Interfaces;
 using Infrastructure.Models;
 
-namespace Infrastructure.Services
+namespace Infrastructure.Services;
+
+public class ProductService : IProductService
 {
-    public class ProductService : IProductService
+    private List<Product> _products = new();
+    private readonly IFileService _fileService;
+
+    public ProductService(IFileService fileService)
     {
-        private List<Product> _products = new();
-        private readonly IFileService _fileService;
+        _fileService = fileService;
+        _products = _fileService.ReadFromFile().ToList();
+    }
 
-        public ProductService(IFileService fileService)
-        {
-            _fileService = fileService;
-            _products = _fileService.ReadFromFile().ToList();
-        }
+    public void AddProductToList(Product product)
+    {
+        product.Id = Guid.NewGuid().ToString();
+        _products.Add(product);
+        _fileService.SaveToFile(_products);
+    }
 
-        public void AddProductToList(Product product)
-        {
-            product.Id = Guid.NewGuid().ToString();
-            _products.Add(product);
-            _fileService.SaveToFile(_products);
-        }
-
-        public IEnumerable<Product> GetProductFromList()
-        {
-            _products = _fileService.ReadFromFile().ToList();
-            return _products.OrderBy(p => p.Name);
-        }
+    public IEnumerable<Product> GetProductFromList()
+    {
+        _products = _fileService.ReadFromFile().ToList();
+        return _products.OrderBy(p => p.Name);
     }
 }

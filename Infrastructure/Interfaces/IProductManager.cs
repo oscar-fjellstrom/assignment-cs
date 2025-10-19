@@ -1,10 +1,9 @@
 ﻿using Infrastructure.Models;
 
-namespace Infrastructure.Interfaces
+namespace Infrastructure.Interfaces;
+
+public interface IProductManager
 {
-    public interface IProductManager
-    {
-        bool AddToProductList(ProductCreateRequest newProduct);
-        IEnumerable<Product> GetProductlist();
-    }
+    bool AddToProductList(ProductCreateRequest newProduct);
+    IEnumerable<Product> GetProductlist();
 }

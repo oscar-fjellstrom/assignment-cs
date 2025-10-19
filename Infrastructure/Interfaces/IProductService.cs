@@ -1,10 +1,9 @@
 ﻿using Infrastructure.Models;
 
-namespace Infrastructure.Interfaces
+namespace Infrastructure.Interfaces;
+
+public interface IProductService
 {
-    public interface IProductService
-    {
-        void AddProductToList(Product product);
-        IEnumerable<Product> GetProductFromList();
-    }
+    void AddProductToList(Product product);
+    IEnumerable<Product> GetProductFromList();
 }
