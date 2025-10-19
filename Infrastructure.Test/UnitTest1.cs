@@ -4,6 +4,8 @@ using Infrastructure.Services;
 
 namespace Infrastructure.Tests;
 
+/* Enhentstesten är i majoritenen taget från CHATGPT. Har försökt göra det personligt med produkerna.Valde att köra testet för IFileService*/
+
 internal class FakeFileService : IFileService
 {
     private List<Product> _store;
@@ -38,8 +40,8 @@ public class ProductServiceTests
         var newProduct = new Product
         {
             Name = "Äpple",
-            Price = 12.50m,
-            Description = "Grön"
+            Price = 10m,
+            Description = "Röd och fin. Direktplockat från trädet för att fjäska för magistern"
         };
 
         // ACT
@@ -63,9 +65,9 @@ public class ProductServiceTests
         // ARRANGE
         var seed = new List<Product>
         {
-            new Product { Id = Guid.NewGuid().ToString(), Name = "Hund", Price = 99 },
+            new Product { Id = Guid.NewGuid().ToString(), Name = "Banan", Price = 17 },
             new Product { Id = Guid.NewGuid().ToString(), Name = "Äpple", Price = 10 },
-            new Product { Id = Guid.NewGuid().ToString(), Name = "Katt", Price = 50 },
+            new Product { Id = Guid.NewGuid().ToString(), Name = "Päron", Price = 15 },
         };
 
         var fakeFile = new FakeFileService(seed);
@@ -76,8 +78,8 @@ public class ProductServiceTests
 
         // ASSERT
         Assert.Equal(3, result.Count);
-        Assert.Equal("Hund", result[0].Name);
-        Assert.Equal("Katt", result[1].Name);
+        Assert.Equal("Banan", result[0].Name);
+        Assert.Equal("Päron", result[1].Name);
         Assert.Equal("Äpple", result[2].Name);
     }
 
