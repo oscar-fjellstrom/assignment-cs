@@ -17,7 +17,7 @@ namespace Presentation.ConsoleApp.Dialogs
             var product = new Product();
 
             Console.Clear();
-            Console.WriteLine("#### NEW PRODUCT ####");
+            Console.WriteLine("==== NEW PRODUCT ====");
 
             Console.Write("Product Name: ");
             product.Name = Console.ReadLine()!;
@@ -28,7 +28,7 @@ namespace Presentation.ConsoleApp.Dialogs
 
             _productService.AddProductToList(product);
 
-            Console.WriteLine("\n✅ Product added successfully!");
+            Console.WriteLine("\nProduct added successfully!");
             Console.WriteLine("Press any key to return to menu...");
             Console.ReadKey();
         }
@@ -38,7 +38,7 @@ namespace Presentation.ConsoleApp.Dialogs
             var products = _productService.GetProductFromList();
 
             Console.Clear();
-            Console.WriteLine("#### PRODUCT LIST #####");
+            Console.WriteLine("==== PRODUCT LIST ====");
 
             foreach (var product in products)
             {
